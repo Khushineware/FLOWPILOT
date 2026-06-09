@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   FlowPilot Design System
+   Minimalist Monochrome — Muted Electric Blue · Amber · Olive
+   ============================================================ */
+
+:root {
+  /* Base palette — near-black with warm undertone */
+  --bg-base:        #0d0d0b;
+  --bg-surface:     #111110;
+  --bg-card:        #161614;
+  --bg-card-hover:  #1c1c19;
+  --bg-input:       #0f0f0d;
+
+  /* Borders */
+  --border:         #2a2a26;
+  --border-bright:  #3d3d38;
+  --border-focus:   #4a5568;
+
+  /* Accent palette — muted, desaturated */
+  --blue:           #4a7fa5;      /* muted electric blue */
+  --blue-dim:       #2a4a62;
+  --blue-glow:      rgba(74, 127, 165, 0.12);
+
+  --amber:          #a07840;      /* warm muted amber */
+  --amber-dim:      #5c4520;
+  --amber-glow:     rgba(160, 120, 64, 0.12);
+
+  --olive:          #6b7c3a;      /* muted olive green */
+  --olive-dim:      #3d4822;
+  --olive-glow:     rgba(107, 124, 58, 0.12);
+
+  --red:            #8a4040;
+  --red-glow:       rgba(138, 64, 64, 0.12);
+
+  /* Text */
+  --text-primary:   #e8e8e2;
+  --text-secondary: #8a8a80;
+  --text-muted:     #52524c;
+  --text-accent:    #c8c8c0;
+
+  /* Typography */
+  --font-body:   'Instrument Sans', system-ui, sans-serif;
+  --font-mono:   'DM Mono', 'Fira Code', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a26; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #3d3d38; }
+
+/* ── Glass / Flat Card ── */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.glass-card:hover {
+  border-color: var(--border-bright);
+  background: var(--bg-card-hover);
+}
+
+/* ── Status Badges ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badge-green  { color: var(--olive);  background: var(--olive-glow);  border: 1px solid var(--olive-dim); }
+.badge-red    { color: var(--red);    background: var(--red-glow);    border: 1px solid #5a2828; }
+.badge-amber  { color: var(--amber);  background: var(--amber-glow);  border: 1px solid var(--amber-dim); }
+.badge-blue   { color: var(--blue);   background: var(--blue-glow);   border: 1px solid var(--blue-dim); }
+.badge-cyan   { color: var(--blue);   background: var(--blue-glow);   border: 1px solid var(--blue-dim); }
+.badge-gray   { color: var(--text-secondary); background: transparent; border: 1px solid var(--border); }
+
+/* ── Sidebar Nav Items ── */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0;
+}
+
+.nav-item:hover {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+}
+
+.nav-item.active {
+  background: var(--bg-card);
+  color: var(--text-accent);
+  border-left: 2px solid var(--blue);
+  padding-left: 10px;
+}
+
+/* ── Stat Card ── */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Table ── */
+.fp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fp-table th {
+  padding: 9px 16px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.fp-table td {
+  padding: 12px 16px;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(42, 42, 38, 0.5);
+  vertical-align: middle;
+}
+
+.fp-table tr:hover td {
+  background: var(--bg-card-hover);
+}
+
+/* ── Live dot ── */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+}
+
+.live-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--olive);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.live-dot span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--olive);
+}
+
+/* ── Leaflet overrides ── */
+.leaflet-container {
+  background: var(--bg-base) !important;
+  border-radius: 2px;
+}
+
+.leaflet-tile {
+}
+
+/* ── Shimmer ── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Utility: mono text ── */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* ── Divider ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ── Gradient text helper (now just solid) ── */
+.gradient-text {
+  color: var(--text-primary);
+}
